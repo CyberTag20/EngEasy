@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orçamento Dinâmico - EngEasy</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        /* Estilos da página de orçamento */
+        .orcamento-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid #555;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .search-results {
+            max-height: 200px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .result-item {
+            padding: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .result-item:hover {
+            background: rgba(255, 106, 0, 0.7);
+        }
+
+        .orcamento-atual .card-header {
+            font-size: 1.5rem;
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+
+        .orcamento-list .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        .orcamento-list .item .nome {
+            flex-grow: 1;
+        }
+
+        .orcamento-list .item .quantidade {
+            width: 80px;
+            margin: 0 15px;
+            text-align: center;
+        }
+        
+        .orcamento-list .item .remover {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .total-orcamento {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="topo-fixo">
+        <a href="home.html" class="logo">
+            <img src="/site/imgs/logo.png" alt="EngEasy" style="height: 35px; vertical-align: middle; border-radius: 5px" />
+        </a>
+        <nav class="menu">
+            <div class="dropdown">
+                <button class="dropdown-toggle">Cálculos</button>
+                <div class="submenu">
+                    <a href="reboco.html">Reboco</a>
+                    <a href="pintura.html">Pintura</a>
+                    <a href="laje.html">Laje</a>
+                </div>
+            </div>
+            <a href="materiais.html">Materiais</a>
+            <a href="orcamento.html">Orçamentos</a>
+            <a href="relatorios.html">Relatórios</a>
+        </nav>
+    </header>
+
+    <div class="container orcamento-container">
+        <h1>Orçamento Dinâmico</h1>
+        
+        <div class="card">
+            <input type="text" id="search-box" class="search-box" placeholder="Pesquisar material...">
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <div class="card orcamento-atual">
+            <h2 class="card-header">Itens do Orçamento</h2>
+            <div id="orcamento-list" class="orcamento-list"></div>
+            <div class="total-orcamento">
+                Total: R$ <span id="total-orcamento-valor">0,00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const OrcamentoApp = {
+            materiais: [],
+            orcamento: [],
+            elements: {
+                searchBox: null,
+                searchResults: null,
+                orcamentoList: null,
+                totalOrcamentoValor: null,
+            },
+
+            init() {
+                this.elements.searchBox = document.getElementById('search-box');
+                this.elements.searchResults = document.getElementById('search-results');
+                this.elements.orcamentoList = document.getElementById('orcamento-list');
+                this.elements.totalOrcamentoValor = document.getElementById('total-orcamento-valor');
+
+                this.loadMateriais();
+                this.addEventListeners();
+            },
+
+            async loadMateriais() {
+                try {
+                    const response = await fetch('../db/dados.json');
+                    this.materiais = await response.json();
+                } catch (error) {
+                    console.error('Erro ao carregar os materiais:', error);
+                }
+            },
+
+            addEventListeners() {
+                this.elements.searchBox.addEventListener('input', (e) => this.handleSearch(e));
+                this.elements.orcamentoList.addEventListener('change', (e) => this.handleQuantityChange(e));
+                this.elements.orcamentoList.addEventListener('click', (e) => this.handleRemoveItem(e));
+            },
+
+            handleSearch(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                this.elements.searchResults.innerHTML = '';
+
+                if (searchTerm.length < 2) {
+                    return;
+                }
+
+                const filteredMateriais = this.materiais.filter(material =>
+                    material.nome.toLowerCase().includes(searchTerm)
+                );
+
+                filteredMateriais.forEach(material => {
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.innerHTML = `
+                        <span>${material.nome}</span>
+                        <span>R$ ${material.preco.toFixed(2)} / ${material.unidade}</span>
+                    `;
+                    item.addEventListener('click', () => {
+                        this.adicionarAoOrcamento(material);
+                        this.elements.searchBox.value = '';
+                        this.elements.searchResults.innerHTML = '';
+                    });
+                    this.elements.searchResults.appendChild(item);
+                });
+            },
+
+            adicionarAoOrcamento(material) {
+                const itemExistente = this.orcamento.find(item => item.id === material.id);
+
+                if (itemExistente) {
+                    itemExistente.quantidade++;
+                } else {
+                    this.orcamento.push({ ...material, quantidade: 1 });
+                }
+
+                this.renderOrcamento();
+            },
+
+            renderOrcamento() {
+                this.elements.orcamentoList.innerHTML = '';
+                let total = 0;
+
+                this.orcamento.forEach((item, index) => {
+                    const listItem = document.createElement('div');
+                    listItem.className = 'item';
+                    listItem.innerHTML = `
+                        <span class="nome">${item.nome}</span>
+                        <input type="number" class="quantidade" value="${item.quantidade}" min="1" data-index="${index}">
+                        <span class="preco">R$ ${(item.preco * item.quantidade).toFixed(2)}</span>
+                        <button class="remover" data-index="${index}">Remover</button>
+                    `;
+                    this.elements.orcamentoList.appendChild(listItem);
+                    total += item.preco * item.quantidade;
+                });
+
+                this.elements.totalOrcamentoValor.textContent = total.toFixed(2);
+            },
+
+            handleQuantityChange(e) {
+                if (e.target.classList.contains('quantidade')) {
+                    const index = e.target.dataset.index;
+                    const novaQuantidade = parseInt(e.target.value);
+                    if (novaQuantidade > 0) {
+                        this.orcamento[index].quantidade = novaQuantidade;
+                        this.renderOrcamento();
+                    }
+                }
+            },
+
+            handleRemoveItem(e) {
+                if (e.target.classList.contains('remover')) {
+                    const index = e.target.dataset.index;
+                    this.orcamento.splice(index, 1);
+                    this.renderOrcamento();
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            OrcamentoApp.init();
+        });
+    </script>
+</body>
+</html>

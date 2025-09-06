@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Central de Engenharia Civil</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      /* Reset básico e fontes */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      /* Fundo e layout do corpo da página */
+      body {
+        min-height: 100vh;
+        background: url("https://cherpinskiengenharia.com.br/wp-content/uploads/2024/03/Tipos-de-servico-na-Engenharia-1.jpg")
+          no-repeat center center fixed;
+        background-size: cover;
+        padding: 100px 20px 20px; /* Espaço para o topo fixo */
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Sobreposição escura para melhorar a legibilidade do texto */
+        position: relative;
+        z-index: 1; /* Garante que o conteúdo esteja acima da sobreposição */
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* Camada escura semitransparente */
+        z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem de fundo */
+      }
+
+      /* Container principal com efeito de vidro */
+      .container {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        max-width: 950px;
+        width: 100%;
+        padding: 50px 35px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2; /* Garante que o container fique acima da sobreposição */
+      }
+
+      /* Títulos e parágrafos */
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      .container p {
+        color: #e0e0e0;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      /* Grid de cards */
+      .card-grid {
+        margin-top: 45px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 30px;
+      }
+
+      /* Estilo dos cards */
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        min-height: 170px;
+        border-radius: 20px;
+        padding: 30px 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          background 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #f5f5f5;
+        text-decoration: none; /* Remove sublinhado */
+        user-select: none; /* Impede seleção de texto */
+        text-align: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(255, 106, 0, 0.7);
+        background: rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+
+      .card span {
+        font-size: 45px;
+        display: block;
+        margin-bottom: 15px;
+        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+      }
+
+      .footer-note {
+        text-align: center;
+        font-size: 15px;
+        color: #ccc;
+        margin-top: 45px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img
+          src="/site/imgs/logo.png"
+          alt="EngEasy"
+          style="height: 35px; vertical-align: middle; border-radius: 5px"
+        />
+      </a>
+
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <a href="materiais.html">Materiais</a>
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h1>Central de Engenharia Civil</h1>
+      <p>Selecione uma função:</p>
+
+      <div class="card-grid">
+        <a href="laje.html" class="card">
+          <span>🏗️</span>
+          Cálculo de Laje
+        </a>
+
+        <a href="reboco.html" class="card">
+          <span>🧱</span>
+          Cálculo de Reboco
+        </a>
+
+        <a href="pintura.html" class="card">
+          <span>🎨</span>
+          Cálculo de Pintura
+        </a>
+
+        <a href="materiais.html" class="card">
+          <span>🔍</span>
+          Consulta de Materiais
+        </a>
+
+        <a href="orcamento.html" class="card">
+          <span>💰</span>
+          Orçamentos
+        </a>
+
+        <a href="relatorios.html" class="card">
+          <span>📋</span>
+          Relatórios Gerados
+        </a>
+      </div>
+
+      <div class="footer-note">
+        <p>
+          Desenvolvido para uso técnico por profissionais de engenharia civil
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleThemeBtn");
+
+      // Verifica se o botão existe para evitar erros
+      if (toggleBtn) {
+        const isDark = localStorage.getItem("tema") === "escuro";
+
+        if (isDark) {
+          document.body.classList.add("dark-mode");
+          toggleBtn.textContent = "☀️";
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          document.body.classList.toggle("dark-mode");
+          const darkModeAtivo = document.body.classList.contains("dark-mode");
+          toggleBtn.textContent = darkModeAtivo ? "☀️" : "🌙";
+          localStorage.setItem("tema", darkModeAtivo ? "escuro" : "claro");
+        });
+      }
+    </script>
+
+    <script>
+      // Fecha todos os dropdowns
+      function fecharDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((drop) => {
+          drop.classList.remove("active");
+        });
+      }
+
+      // Toggle dropdown ao clicar
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // evita que o clique propague
+          const dropdown = btn.parentElement;
+
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns(); // fecha todos
+
+          if (!isOpen) {
+            dropdown.classList.add("active"); // abre só o atual
+          }
+        });
+      });
+
+      // Fecha se clicar fora
+      window.addEventListener("click", () => {
+        fecharDropdowns();
+      });
+    </script>
+  </body>
+</html>

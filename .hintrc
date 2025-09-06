@@ -1,0 +1,11 @@
+{
+  "extends": ["web-recommended"],
+  "formatters": ["stylish"],
+  "hints": {
+    "axe": "error",
+    "sri": "error",
+    "no-inline-styles": "error"
+  },
+  "browserslist": ["last 2 versions", "not dead", "> 0.5%"],
+  "ignore": ["node_modules/**"]
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cálculo de Concreto para Laje</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      /* Reset básico e fontes */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      /* Fundo e layout do corpo da página */
+      body {
+        min-height: 100vh;
+        background: url("https://cherpinskiengenharia.com.br/wp-content/uploads/2024/03/Tipos-de-servico-na-Engenharia-1.jpg")
+          no-repeat center center fixed;
+        background-size: cover;
+        padding: 100px 20px 20px; /* Espaço para o topo fixo */
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Sobreposição escura para melhorar a legibilidade do texto */
+        position: relative;
+        z-index: 1; /* Garante que o conteúdo esteja acima da sobreposição */
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* Camada escura semitransparente */
+        z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem de fundo */
+      }
+
+      /* Container principal com efeito de vidro */
+      .container {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        max-width: 950px;
+        width: 100%;
+        padding: 50px 35px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2; /* Garante que o container fique acima da sobreposição */
+      }
+
+      /* Títulos e parágrafos */
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      .container p {
+        color: #e0e0e0;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img
+          src="/site/imgs/logo.png"
+          alt="EngEasy"
+          style="height: 35px; vertical-align: middle; border-radius: 5px"
+        />
+      </a>
+
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <a href="materiais.html">Materiais</a>
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <main>
+        <section class="form-section">
+          <h1>Cálculo de Concreto para Laje</h1>
+          <form id="laje-form">
+            <label for="comprimento">Comprimento (m):</label>
+            <input type="number" step="0.01" id="comprimento" required />
+
+            <label for="largura">Largura (m):</label>
+            <input type="number" step="0.01" id="largura" required />
+
+            <label for="espessura">Espessura (cm):</label>
+            <input
+              type="number"
+              step="0.1"
+              id="espessura"
+              value="10"
+              required
+            />
+
+            <button type="submit">Calcular</button>
+          </form>
+        </section>
+
+        <section class="resultado" id="resultado"></section>
+      </main>
+    </div>
+
+    <script>
+      document
+        .getElementById("laje-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const comprimento = parseFloat(
+            document.getElementById("comprimento").value
+          );
+          const largura = parseFloat(document.getElementById("largura").value);
+          const espessura =
+            parseFloat(document.getElementById("espessura").value) / 100; // cm para m
+
+          const volume = comprimento * largura * espessura; // m³
+
+          // Traço 1:2:3 → 6 partes no total
+          const totalPartes = 6;
+          const cimento = volume * (1 / totalPartes); // m³
+          const areia = volume * (2 / totalPartes);
+          const brita = volume * (3 / totalPartes);
+
+          const cimentoKg = cimento * 1440; // densidade kg/m³
+          const sacos = cimentoKg / 50;
+
+          const aguaLitros = cimentoKg * 0.5; // fator a/c = 0.5 (padrão)
+
+          const resultadoHTML = `
+          <h2>Resultado</h2>
+          <p><strong>Volume de concreto:</strong> ${volume.toFixed(3)} m³</p>
+          <ul>
+            <li><strong>Cimento:</strong> ${cimentoKg.toFixed(
+              1
+            )} kg (${sacos.toFixed(1)} sacos de 50kg)</li>
+            <li><strong>Areia:</strong> ${areia.toFixed(3)} m³</li>
+            <li><strong>Brita:</strong> ${brita.toFixed(3)} m³</li>
+            <li><strong>Água:</strong> ${aguaLitros.toFixed(1)} litros</li>
+          </ul>
+          <button type="button" onclick="importarResultadoLaje()">Importar Resultado para Relatórios</button>
+        `;
+
+          const precoConcreto = 420; // R$/m³ — valor médio (ajustável)
+          const custoEstimado = volume * precoConcreto;
+
+          document.getElementById("resultado").innerHTML = resultadoHTML;
+
+          const dadosRelatorio = {
+            tipo: "Cálculo de Laje",
+            volume: volume.toFixed(3),
+            cimento: cimentoKg.toFixed(1),
+            sacos: sacos.toFixed(1),
+            areia: areia.toFixed(3),
+            brita: brita.toFixed(3),
+            agua: aguaLitros.toFixed(1),
+            custo: custoEstimado.toFixed(2),
+            data: new Date().toLocaleDateString("pt-BR"),
+          };
+
+          localStorage.setItem("relatorioLaje", JSON.stringify(dadosRelatorio));
+        });
+    </script>
+    <script>
+      function importarResultadoLaje() {
+        alert('Resultado importado com sucesso para a página de Relatórios!');
+        window.location.href = 'relatorios.html';
+      }
+
+      // Fecha todos os dropdowns
+      function fecharDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((drop) => {
+          drop.classList.remove("active");
+        });
+      }
+
+      // Toggle dropdown ao clicar
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // evita que o clique propague
+          const dropdown = btn.parentElement;
+
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns(); // fecha todos
+
+          if (!isOpen) {
+            dropdown.classList.add("active"); // abre só o atual
+          }
+        });
+      });
+
+      // Fecha se clicar fora
+      window.addEventListener("click", () => {
+        fecharDropdowns();
+      });
+    </script>
+  </body>
+</html>

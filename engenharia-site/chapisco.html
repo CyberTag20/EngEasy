@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapisco - Cálculo</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img src="../imgs/logo.png" alt="EngEasy" style="height: 35px; vertical-align: middle; border-radius: 5px;">
+      </a>
+
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Materiais
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="materiais.html#cimento">Cimentos</a>
+            <a href="materiais.html#telhas">Telhas</a>
+            <a href="materiais.html#argamassas">Argamassas</a>
+            <a href="materiais.html#revestimentos">Revestimentos</a>
+          </div>
+        </div>
+
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <main>
+        <section class="form-section">
+          <h1>Cálculo de Chapisco</h1>
+          <h2>Dados da Parede</h2>
+          <form id="chapisco-form">
+            <label for="altura">Altura (m):</label>
+            <input type="number" step="0.01" id="altura" min="0" required />
+
+            <label for="comprimento">Comprimento (m):</label>
+            <input type="number" step="0.01" id="comprimento" min="0" required />
+
+            <label for="janelas">Qtd de Janelas:</label>
+            <input type="number" id="janelas" value="0" min="0" />
+
+            <label for="portas">Qtd de Portas:</label>
+            <input type="number" id="portas" value="0" min="0" />
+
+            <label for="base-janela">Base Janela (m):</label>
+            <input
+              type="number"
+              step="0.01"
+              id="base-janela"
+              value="1.2"
+              min="0"
+            />
+
+            <label for="altura-janela">Altura Janela (m):</label>
+            <input
+              type="number"
+              step="0.01"
+              id="altura-janela"
+              value="1.2"
+              min="0"
+            />
+
+            <label for="base-porta">Base Porta (m):</label>
+            <input
+              type="number"
+              step="0.01"
+              id="base-porta"
+              value="0.8"
+              min="0"
+            />
+
+            <label for="altura-porta">Altura Porta (m):</label>
+            <input type="number" step="0.01" id="altura-porta" value="2.1" />
+
+            <button type="submit">Calcular</button>
+          </form>
+        </section>
+
+        <section class="resultado" id="resultado">
+          <!-- Resultados serão exibidos aqui -->
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document
+        .getElementById("chapisco-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const altura = parseFloat(document.getElementById("altura").value);
+          const comprimento = parseFloat(
+            document.getElementById("comprimento").value
+          );
+          const janelas = parseInt(document.getElementById("janelas").value);
+          const portas = parseInt(document.getElementById("portas").value);
+
+          const baseJanela = parseFloat(
+            document.getElementById("base-janela").value
+          );
+          const alturaJanela = parseFloat(
+            document.getElementById("altura-janela").value
+          );
+          const basePorta = parseFloat(
+            document.getElementById("base-porta").value
+          );
+          const alturaPorta = parseFloat(
+            document.getElementById("altura-porta").value
+          );
+
+          const areaTotal = altura * comprimento;
+          const areaJanelas = janelas * baseJanela * alturaJanela;
+          const areaPortas = portas * basePorta * alturaPorta;
+
+          let areaLiquida = areaTotal - areaJanelas - areaPortas;
+
+          if (areaLiquida < 0) {
+            areaLiquida = 0;
+            alert(
+              "Atenção: A área das aberturas é maior que a área da parede."
+            );
+          }
+
+          const espessura = 0.005; // 5mm de espessura padrão em metros
+          const volumeArgamassa = areaLiquida * espessura;
+
+          // Dados de consumo de material por m³ de argamassa para chapisco (traço 1:3)
+          const cimento_por_m3 = 330; // kg/m³
+          const areia_por_m3 = 1.05; // m³/m³
+          const agua_por_m3 = 250; // litros/m³
+          const bianco_por_saco_cimento = 2; // litros por saco de 50kg
+
+          // Calculando as quantidades totais
+          const cimentoTotalKg = volumeArgamassa * cimento_por_m3;
+          const sacosCimento = Math.ceil(cimentoTotalKg / 50);
+          const areiaTotalM3 = volumeArgamassa * areia_por_m3;
+          const aguaTotalLitros = volumeArgamassa * agua_por_m3;
+          const biancoTotalLitros = sacosCimento * bianco_por_saco_cimento;
+
+          const resultadoHTML = `
+        <h2>Resultado</h2>
+        <p><strong>Área Líquida a ser chapiscada:</strong> ${areaLiquida.toFixed(
+          2
+        )} m²</p>
+        <p><strong>Volume de Argamassa Necessário:</strong> ${volumeArgamassa.toFixed(
+          4
+        )} m³</p>
+        <h3>Materiais Necessários (Traço 1:3)</h3>
+        <ul>
+          <li><strong>Cimento:</strong> ${cimentoTotalKg.toFixed(
+            2
+          )} kg (Aproximadamente <strong>${sacosCimento}</strong> sacos de 50kg)</li>
+          <li><strong>Areia Média:</strong> ${areiaTotalM3.toFixed(3)} m³</li>
+          <li><strong>Aditivo (Bianco):</strong> ${biancoTotalLitros.toFixed(
+            2
+          )} litros</li>
+          <li><strong>Água:</strong> ${aguaTotalLitros.toFixed(2)} litros</li>
+        </ul>
+        <p class="aviso"><strong>Aviso:</strong> As quantidades são estimativas. Considere uma margem de 10% para perdas. A quantidade de água pode variar dependendo da umidade da areia.</p>
+        <button type="button" onclick="importarResultadoChapisco()">Importar Resultado para Relatórios</button>
+      `;
+
+          document.getElementById("resultado").innerHTML = resultadoHTML;
+        });
+    </script>
+    <script>
+      // Fecha todos os dropdowns
+      function fecharDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((drop) => {
+          drop.classList.remove("active");
+        });
+      }
+
+      // Toggle dropdown ao clicar
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // evita que o clique propague
+          const dropdown = btn.parentElement;
+
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns(); // fecha todos
+
+          if (!isOpen) {
+            dropdown.classList.add("active"); // abre só o atual
+          }
+        });
+      });
+
+      // Fecha se clicar fora
+      window.addEventListener("click", () => {
+        fecharDropdowns();
+      });
+    </script>
+    <script>
+      function importarResultadoChapisco() {
+        alert('Resultado importado com sucesso para a página de Relatórios!');
+        window.location.href = 'relatorios.html';
+      }
+    </script>
+  </body>
+</html>

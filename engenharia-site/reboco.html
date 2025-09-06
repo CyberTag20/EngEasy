@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reboco - Cálculo</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      /* Reset básico e fontes */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      /* Fundo e layout do corpo da página */
+      body {
+        min-height: 100vh;
+        background: url("https://cherpinskiengenharia.com.br/wp-content/uploads/2024/03/Tipos-de-servico-na-Engenharia-1.jpg")
+          no-repeat center center fixed;
+        background-size: cover;
+        padding: 100px 20px 20px; /* Espaço para o topo fixo */
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Sobreposição escura para melhorar a legibilidade do texto */
+        position: relative;
+        z-index: 1; /* Garante que o conteúdo esteja acima da sobreposição */
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* Camada escura semitransparente */
+        z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem de fundo */
+      }
+
+      /* Container principal com efeito de vidro */
+      .container {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        max-width: 950px;
+        width: 100%;
+        padding: 50px 35px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2; /* Garante que o container fique acima da sobreposição */
+      }
+
+      /* Títulos e parágrafos */
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      .container p {
+        color: #e0e0e0;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img
+          src="/site/imgs/logo.png"
+          alt="EngEasy"
+          style="height: 35px; vertical-align: middle; border-radius: 5px"
+        />
+      </a>
+
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Materiais
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="materiais.html#cimento">Cimentos</a>
+            <a href="materiais.html#telhas">Telhas</a>
+            <a href="materiais.html#argamassas">Argamassas</a>
+            <a href="materiais.html#revestimentos">Revestimentos</a>
+          </div>
+        </div>
+
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="form-section">
+        <h1>Cálculo de Reboco</h1>
+        <form id="reboco-form">
+          <label for="altura">Altura (m):</label>
+          <input type="number" step="0.01" id="altura" required />
+
+          <label for="largura">Comprimento (m):</label>
+          <input type="number" step="0.01" id="largura" required />
+
+          <label for="qtd-paredes">Quantidade de paredes:</label>
+          <input type="number" id="qtd-paredes" value="1" required />
+
+          <label for="portas">Quantidade de portas:</label>
+          <input type="number" id="portas" value="0" />
+
+          <label for="janelas">Quantidade de janelas:</label>
+          <input type="number" id="janelas" value="0" />
+
+          <label for="espessura">Espessura do reboco (cm):</label>
+          <input type="number" step="0.1" id="espessura" value="2" />
+
+          <label for="uso-cal">Usar cal na mistura?</label>
+          <select id="uso-cal">
+            <option value="nao" selected>Não</option>
+            <option value="sim">Sim</option>
+          </select>
+
+          <button type="submit">Calcular</button>
+        </form>
+      </section>
+
+      <section class="resultado" id="resultado"></section>
+    </main>
+
+    <script src="../js/reboco.js"></script>
+  </body>
+</html>

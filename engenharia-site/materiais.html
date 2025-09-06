@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consulta de Materiais - EngEasy</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      /* Reset básico e fontes */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      /* Fundo e layout do corpo da página */
+      body {
+        min-height: 100vh;
+        background: url("https://cherpinskiengenharia.com.br/wp-content/uploads/2024/03/Tipos-de-servico-na-Engenharia-1.jpg")
+          no-repeat center center fixed;
+        background-size: cover;
+        padding: 100px 20px 20px; /* Espaço para o topo fixo */
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Sobreposição escura para melhorar a legibilidade do texto */
+        position: relative;
+        z-index: 1; /* Garante que o conteúdo esteja acima da sobreposição */
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* Camada escura semitransparente */
+        z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem de fundo */
+      }
+
+      /* Container principal com efeito de vidro */
+      .container {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        max-width: 950px;
+        width: 100%;
+        padding: 50px 35px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2; /* Garante que o container fique acima da sobreposição */
+      }
+
+      /* Títulos e parágrafos */
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      .container p {
+        color: #e0e0e0;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+      .material-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .material-card h2 {
+        color: #ffc107;
+        border-bottom: 2px solid #ffc107;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .material-card table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #fff;
+      }
+      .material-card th,
+      .material-card td {
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        text-align: left;
+      }
+      .material-card th {
+        background-color: rgba(255, 193, 7, 0.2);
+      }
+      .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid #555;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            margin-bottom: 30px;
+        }
+    </style>
+  </head>
+  <body>
+    <header class="topo-fixo">
+        <a href="home.html" class="logo">
+            <img src="/site/imgs/logo.png" alt="EngEasy" style="height: 35px; vertical-align: middle; border-radius: 5px" />
+        </a>
+        <nav class="menu">
+            <div class="dropdown">
+                <button class="dropdown-toggle">Cálculos</button>
+                <div class="submenu">
+                    <a href="reboco.html">Reboco</a>
+                    <a href="pintura.html">Pintura</a>
+                    <a href="laje.html">Laje</a>
+                </div>
+            </div>
+            <a href="materiais.html">Materiais</a>
+            <a href="orcamento.html">Orçamentos</a>
+            <a href="relatorios.html">Relatórios</a>
+        </nav>
+    </header>
+
+    <div class="container">
+      <h1>Consulta de Materiais</h1>
+      <p>Informações técnicas sobre materiais de construção.</p>
+
+      <input type="text" id="material-search" class="search-box" placeholder="Pesquisar material...">
+
+      <div id="materials-container">
+          <div id="cimento" class="material-card">
+            <h2>Cimentos</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo de Cimento</th>
+                  <th>Uso Recomendado</th>
+                  <th>Resistência (MPa)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CP II-E-32</td>
+                  <td>Uso geral, argamassas, concretos simples</td>
+                  <td>32</td>
+                </tr>
+                <tr>
+                  <td>CP II-F-32</td>
+                  <td>Uso geral, pré-moldados, pisos</td>
+                  <td>32</td>
+                </tr>
+                <tr>
+                  <td>CP V-ARI</td>
+                  <td>Alta resistência inicial, obras emergenciais</td>
+                  <td>40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="telhas" class="material-card">
+            <h2>Telhas</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo de Telha</th>
+                  <th>Peso (kg/m²)</th>
+                  <th>Inclinação Mínima</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cerâmica</td>
+                  <td>40-50</td>
+                  <td>30%</td>
+                </tr>
+                <tr>
+                  <td>Fibrocimento</td>
+                  <td>15-20</td>
+                  <td>15%</td>
+                </tr>
+                <tr>
+                  <td>Metálica</td>
+                  <td>5-10</td>
+                  <td>10%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="argamassas" class="material-card">
+            <h2>Argamassas</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Uso</th>
+                  <th>Traço (Cimento:Areia)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chapisco</td>
+                  <td>Base para reboco</td>
+                  <td>1:3</td>
+                </tr>
+                <tr>
+                  <td>Reboco</td>
+                  <td>Revestimento de paredes</td>
+                  <td>1:4 (com cal)</td>
+                </tr>
+                <tr>
+                  <td>Assentamento</td>
+                  <td>Tijolos e blocos</td>
+                  <td>1:3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="revestimentos" class="material-card">
+            <h2>Revestimentos Cerâmicos</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>PEI</th>
+                  <th>Indicação de Uso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PEI 1</td>
+                  <td>Paredes</td>
+                </tr>
+                <tr>
+                  <td>PEI 3</td>
+                  <td>Pisos de áreas internas</td>
+                </tr>
+                <tr>
+                  <td>PEI 5</td>
+                  <td>Pisos de áreas externas e comerciais</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('material-search');
+            const materialCards = document.querySelectorAll('.material-card');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+
+                materialCards.forEach(card => {
+                    const title = card.querySelector('h2').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+  </body>
+</html>

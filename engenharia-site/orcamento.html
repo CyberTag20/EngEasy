@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Custos</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="custos-page">
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img
+          src="../imgs/logo.png"
+          alt="EngEasy"
+          style="height: 35px; vertical-align: middle; border-radius: 5px"
+        />
+      </a>
+      <a href="orcamento.html">Orçamentos</a>
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Materiais
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="materiais.html#cimento">Cimentos</a>
+            <a href="materiais.html#telhas">Telhas</a>
+            <a href="materiais.html#argamassas">Argamassas</a>
+            <a href="materiais.html#revestimentos">Revestimentos</a>
+          </div>
+        </div>
+
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h1>Calculadora de Custos</h1>
+      <div class="button-bar">
+        <div class="tool-button" onclick="toggleCalc('cimento')">
+          <img
+            src="https://www.lojascoqueiro.com.br/anexo/imagem-destaque?imagem=17260"
+            alt="Cimento"
+          />
+          Cimento (saco)
+        </div>
+        <div class="tool-button" onclick="toggleCalc('areia')">
+          <img
+            src="https://images.tcdn.com.br/img/img_prod/999130/areia_media_lavada_a_granel_venda_1_2_metro_7955_1_f8b07c7518a55213b19d9b6f529c43e4.jpeg"
+            alt="Areia"
+          />
+          Areia (m³)
+        </div>
+        <div class="tool-button" onclick="toggleCalc('custos')">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1530/1530930.png"
+            alt="Custos"
+          />
+          Estimativa de Custos
+        </div>
+        <div class="tool-button" onclick="toggleCalc('obs')">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/60/60758.png"
+            alt="Observação"
+          />
+          Observação
+        </div>
+      </div>
+
+      <div id="cimento" class="calc-section">
+        <label for="qtdCimento">Quantidade de sacos de cimento:</label>
+        <input type="number" id="qtdCimento" />
+        <label for="precoCimento">Preço por saco (R$):</label>
+        <input type="number" step="0.01" id="precoCimento" />
+        <div class="resultado" id="resCimento"></div>
+        <button onclick="calcCimento()">Calcular</button>
+      </div>
+
+      <div id="areia" class="calc-section">
+        <label for="qtdAreia">Quantidade de areia (m³):</label>
+        <input type="number" id="qtdAreia" />
+        <label for="precoAreia">Preço por m³ (R$):</label>
+        <input type="number" step="0.01" id="precoAreia" />
+        <div class="resultado" id="resAreia"></div>
+        <button onclick="calcAreia()">Calcular</button>
+      </div>
+
+      <div id="custos" class="calc-section">
+        <!-- O conteúdo será gerado via JavaScript -->
+      </div>
+
+      <div id="obs" class="calc-section">
+        <label for="campoObs">Campo de observação:</label>
+        <textarea
+          rows="4"
+          id="campoObs"
+          placeholder="Anote observações importantes..."
+        ></textarea>
+        <button onclick="salvarObservacao()">Salvar</button>
+        <button onclick="enviarProjecao()">Enviar Projeção</button>
+        <div class="resultado" id="resObs"></div>
+      </div>
+    </div>
+
+    <script>
+      const custosLocais = { cimento: 0, areia: 0 };
+
+      function toggleCalc(id) {
+        const sections = document.querySelectorAll(".calc-section");
+        const buttons = document.querySelectorAll(".tool-button");
+
+        const targetSection = document.getElementById(id);
+        const isAlreadyActive = targetSection.classList.contains("active");
+
+        if (id === "custos") {
+          atualizarProjecaoGeral();
+        }
+
+        sections.forEach((sec) => sec.classList.remove("active"));
+        buttons.forEach((btn) => btn.classList.remove("active"));
+
+        if (!isAlreadyActive) {
+          targetSection.classList.add("active");
+          document
+            .querySelector(`.tool-button[onclick="toggleCalc('${id}')"]`)
+            .classList.add("active");
+        }
+      }
+
+      function calcCimento() {
+        const qtd = parseFloat(document.getElementById("qtdCimento").value);
+        const preco = parseFloat(document.getElementById("precoCimento").value);
+        if (!isNaN(qtd) && !isNaN(preco)) {
+          const total = qtd * preco;
+          document.getElementById(
+            "resCimento"
+          ).textContent = `Total: R$ ${total.toFixed(2)}`;
+          custosLocais.cimento = total;
+          atualizarProjecaoGeral();
+        }
+      }
+
+      function calcAreia() {
+        const qtd = parseFloat(document.getElementById("qtdAreia").value);
+        const preco = parseFloat(document.getElementById("precoAreia").value);
+        if (!isNaN(qtd) && !isNaN(preco)) {
+          const total = qtd * preco;
+          document.getElementById(
+            "resAreia"
+          ).textContent = `Total: R$ ${total.toFixed(2)}`;
+          custosLocais.areia = total;
+          atualizarProjecaoGeral();
+        }
+      }
+
+      function atualizarProjecaoGeral() {
+        const container = document.getElementById("custos");
+        const relatorios = [
+          { chave: "relatorioLaje", titulo: "Laje" },
+          { chave: "relatorioReboco", titulo: "Reboco" },
+          { chave: "relatorioPintura", titulo: "Pintura" },
+        ];
+
+        let consolidadoHTML = "<h4>Custos Consolidados</h4><ul>";
+        let custoTotalConsolidado = 0;
+        let temDados = false;
+
+        relatorios.forEach((rel) => {
+          const dadosJSON = localStorage.getItem(rel.chave);
+          if (dadosJSON) {
+            const dados = JSON.parse(dadosJSON);
+            if (dados.custo) {
+              const custoItem = parseFloat(dados.custo);
+              custoTotalConsolidado += custoItem;
+              consolidadoHTML += `<li>${rel.titulo}: R$ ${custoItem.toFixed(
+                2
+              )}</li>`;
+              temDados = true;
+            }
+          }
+        });
+
+        if (custosLocais.cimento > 0) {
+          custoTotalConsolidado += custosLocais.cimento;
+          consolidadoHTML += `<li>Cimento: R$ ${custosLocais.cimento.toFixed(
+            2
+          )}</li>`;
+          temDados = true;
+        }
+        if (custosLocais.areia > 0) {
+          custoTotalConsolidado += custosLocais.areia;
+          consolidadoHTML += `<li>Areia: R$ ${custosLocais.areia.toFixed(
+            2
+          )}</li>`;
+          temDados = true;
+        }
+
+        consolidadoHTML += "</ul>";
+        consolidadoHTML += `<div class="resultado">Subtotal Consolidado: R$ ${custoTotalConsolidado.toFixed(
+          2
+        )}</div>`;
+
+        if (!temDados) {
+          consolidadoHTML = `
+              <h4>Custos Consolidados</h4>
+              <p style="font-size: 0.9em; opacity: 0.8;">Nenhum custo foi calculado ainda. Use as outras calculadoras para consolidar</p>`;
+        }
+
+        // Adiciona a calculadora de projeção rápida
+        consolidadoHTML += `
+          <hr style="border-color: rgba(255,255,255,0.2); margin: 25px 0;">
+          <h4>Projeção Rápida de Custo Geral</h4>
+          <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <div style="flex: 1;">
+              <label for="projArea">Área Total da Obra (m²):</label>
+              <input type="number" id="projArea" placeholder="Ex: 150">
+            </div>
+            <div style="flex: 1;">
+              <label for="projCustoM2">Custo por m² (R$):</label>
+              <input type="number" id="projCustoM2" placeholder="Ex: 1200">
+            </div>
+          </div>
+          <button onclick="calcProjecaoRapida()" style="margin-top: 15px;">Calcular Projeção</button>
+          <div class="resultado" id="resProjecao"></div>
+        `;
+
+        container.innerHTML = consolidadoHTML;
+      }
+
+      function calcProjecaoRapida() {
+        const area = parseFloat(document.getElementById("projArea").value);
+        const custoM2 = parseFloat(
+          document.getElementById("projCustoM2").value
+        );
+        if (!isNaN(area) && !isNaN(custoM2)) {
+          const total = area * custoM2;
+          document.getElementById(
+            "resProjecao"
+          ).textContent = `Custo Total Projetado: R$ ${total.toFixed(2)}`;
+          localStorage.setItem(
+            "relatorioProjecaoGeral",
+            JSON.stringify({
+              custo: total.toFixed(2),
+              data: new Date().toLocaleDateString("pt-BR"),
+            })
+          );
+        }
+      }
+
+      function salvarObservacao() {
+        const obs = document.getElementById("campoObs").value;
+        const resDiv = document.getElementById("resObs");
+        if (obs.trim()) {
+          localStorage.setItem("observacoesGerais", obs);
+          resDiv.textContent = "Observação salva!";
+          resDiv.style.color = "#28a745"; // Verde para sucesso
+          setTimeout(() => {
+            resDiv.textContent = "";
+            resDiv.style.color = ""; // Reseta a cor
+          }, 3000);
+        } else {
+          resDiv.textContent = "O campo está vazio.";
+          resDiv.style.color = "#ffc107"; // Amarelo para aviso
+        }
+      }
+    </script>
+    <script>
+      // Script do tema
+      const toggleBtn = document.getElementById("toggleThemeBtn");
+      if (toggleBtn) {
+        const isDark = localStorage.getItem("tema") === "escuro";
+        if (isDark) {
+          document.body.classList.add("dark-mode");
+          toggleBtn.textContent = "☀️";
+        }
+        toggleBtn.addEventListener("click", () => {
+          document.body.classList.toggle("dark-mode");
+          const darkModeAtivo = document.body.classList.contains("dark-mode");
+          toggleBtn.textContent = darkModeAtivo ? "☀️" : "🌙";
+          localStorage.setItem("tema", darkModeAtivo ? "escuro" : "claro");
+        });
+      }
+
+      // Script do dropdown
+      function fecharDropdowns() {
+        document
+          .querySelectorAll(".dropdown")
+          .forEach((drop) => drop.classList.remove("active"));
+      }
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dropdown = btn.parentElement;
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns();
+          if (!isOpen) dropdown.classList.add("active");
+        });
+      });
+      window.addEventListener("click", fecharDropdowns);
+    </script>
+    <script>
+      function enviarProjecao() {
+        let relatorioTexto = "Relatório de Custos:\n\n";
+
+        // Observações Gerais
+        const obsGerais = localStorage.getItem("observacoesGerais");
+        if (obsGerais) {
+          relatorioTexto += `Observações: ${obsGerais}\n\n`;
+        }
+
+        // Custos Consolidados (Laje, Reboco, Pintura)
+        const relatorios = [
+          { chave: "relatorioLaje", titulo: "Laje" },
+          { chave: "relatorioReboco", titulo: "Reboco" },
+          { chave: "relatorioPintura", titulo: "Pintura" },
+        ];
+
+        relatorios.forEach((rel) => {
+          const dadosJSON = localStorage.getItem(rel.chave);
+          if (dadosJSON) {
+            const dados = JSON.parse(dadosJSON);
+            if (dados.custo) {
+              relatorioTexto += `${rel.titulo}: R$ ${dados.custo}\n`;
+            }
+          }
+        });
+
+        // Custos Locais (Cimento, Areia)
+        if (custosLocais.cimento > 0) {
+          relatorioTexto += `Cimento (local): R$ ${custosLocais.cimento.toFixed(
+            2
+          )}\n`;
+        }
+        if (custosLocais.areia > 0) {
+          relatorioTexto += `Areia (local): R$ ${custosLocais.areia.toFixed(
+            2
+          )}\n`;
+        }
+
+        // Projeção Rápida de Custo Geral
+        const projecaoGeral = localStorage.getItem("relatorioProjecaoGeral");
+        if (projecaoGeral) {
+          const dadosProjecao = JSON.parse(projecaoGeral);
+          relatorioTexto += `\nProjeção Geral: R$ ${dadosProjecao.custo} (em ${dadosProjecao.data})\n`;
+        }
+
+        // Total Consolidado (se disponível)
+        const containerCustos = document.getElementById("custos");
+        const subtotalElement = containerCustos.querySelector(".resultado");
+        if (
+          subtotalElement &&
+          subtotalElement.textContent.includes("Subtotal Consolidado")
+        ) {
+          relatorioTexto += `\n${subtotalElement.textContent}\n`;
+        }
+
+        const encodedText = encodeURIComponent(relatorioTexto);
+
+        const mailtoLink = `mailto:?subject=Relatório de Custos EngEasy&body=${encodedText}`;
+        const whatsappLink = `https://api.whatsapp.com/send?text=${encodedText}`;
+
+        const confirmSend = confirm(
+          "Escolha como deseja enviar o relatório:\n\nOK para Email\nCancelar para WhatsApp"
+        );
+
+        if (confirmSend) {
+          window.open(mailtoLink, "_blank");
+        } else {
+          window.open(whatsappLink, "_blank");
+        }
+      }
+    </script>
+  </body>
+</html>

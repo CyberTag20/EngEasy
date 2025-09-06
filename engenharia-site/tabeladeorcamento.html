@@ -1,0 +1,47 @@
+<div id="orcamento-detalhado" class="calc-section">
+  <label for="areaObra">Área Total da Obra (m²):</label>
+  <input type="number" id="areaObra" value="200" readonly />
+
+  <div class="orcamento-header">
+    <p>Estado de São Paulo</p>
+    <p>Prefeitura municipal de Tremembé</p>
+    <p>
+      Mês de referência: <span id="mesRef">Setembro, 2025</span> | LDI(%):
+      <span id="ldiPerc">30,00%</span>
+    </p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ITENS</th>
+        <th>Código SINAPI</th>
+        <th>DESCRIÇÃO</th>
+        <th>UNID</th>
+        <th>Preço UNIT.(R$)</th>
+        <th>QUANT.</th>
+        <th>PREÇO TOTAL (R$)</th>
+      </tr>
+    </thead>
+    <tbody id="orcamento-tabela-corpo"></tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td colspan="5" style="text-align: right">TOTAL GERAL DA OBRA</td>
+        <td>R$</td>
+        <td id="totalGeralObra"></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="5" style="text-align: right">BDI (%)</td>
+        <td>R$</td>
+        <td id="bdiValue"></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="5" style="text-align: right">TOTAL GERAL COM BDI</td>
+        <td>R$</td>
+        <td id="totalGeralBDI"></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="resultado" id="resOrcamento"></div>
+</div>

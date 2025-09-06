@@ -1,0 +1,582 @@
+/* ==========================================================================
+   1. BASE & GLOBAL STYLES
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f8f6f4;
+  color: #333;
+  line-height: 1.6;
+  background-image: url("https://img.freepik.com/fotos-premium/conceito-de-engenheiro-civil-com-capacetes-de-seguranca-e-gasoduto_493806-6924.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding-top: 80px; /* Espaço para o topo fixo */
+}
+
+/* Títulos */
+h1,
+h2,
+h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+/* Rodapé (opcional) */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ==========================================================================
+   2. LAYOUT & CONTAINERS
+   ========================================================================== */
+
+/* Container principal */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.25);
+  padding: 40px 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Barra superior fixa */
+.topo-fixo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: #f6640a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+/* Conteúdo principal */
+main {
+  padding: 20px;
+}
+
+/* ==========================================================================
+   3. COMPONENTES
+   ========================================================================== */
+
+/* Estilo base para botões */
+.btn,
+.btn-area a,
+.btn-voltar,
+button {
+  display: inline-block;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.5rem; /* Borda mais suave */
+  text-decoration: none;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out,
+    transform 0.15s ease-in-out;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo principal do botão (laranja) */
+.btn,
+.btn-area a,
+.btn-voltar,
+button[type="submit"] {
+  color: #fff;
+  background-color: #f6640a;
+  background-image: linear-gradient(180deg, #ff8533, #f6640a);
+  border-color: #f6640a;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Efeito de Hover e Focus */
+.btn:hover,
+.btn-area a:hover,
+.btn-voltar:hover,
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background-color: #ff8533;
+  border-color: #ff8533;
+}
+
+/* Efeito de Ativo (clicado) */
+.btn:active,
+.btn-area a:active,
+.btn-voltar:active,
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para botões secundários ou de voltar (opcional) */
+.btn-secondary {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Inputs e textareas */
+input[type="number"],
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 20px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* Resultado / saída */
+.resultado {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  color: #fff;
+  border-left: 5px solid #f6640a;
+}
+
+/* Seções no relatório */
+.secao-relatorio {
+  margin-bottom: 30px;
+}
+
+textarea {
+  font-family: "Courier New", monospace;
+  resize: vertical;
+}
+
+/* Layout dos botões */
+.btn-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+/* ==========================================================================
+   4. NAVEGAÇÃO
+   ========================================================================== */
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu a,
+.menu .dropdown-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu a:hover,
+.menu .dropdown-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(250, 247, 247, 0.2);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  background: transparent; /* Mantido transparente para o botão principal do dropdown */
+  border: none;
+}
+
+.dropdown-toggle .seta {
+  transition: transform 0.3s ease;
+}
+
+.dropdown.active .dropdown-toggle .seta {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #333;
+  border-radius: 8px;
+  padding: 10px 0;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  min-width: 200px;
+}
+
+.dropdown.active .submenu {
+  display: block;
+}
+
+.submenu a {
+  background: none;
+  color: #fff;
+  padding: 10px 20px;
+  display: block;
+  text-align: left;
+  border: none;
+}
+
+.submenu a:hover {
+  background-color: #f6640a;
+}
+
+/* ==========================================================================
+   5. PÁGINAS ESPECÍFICAS
+   ========================================================================== */
+
+body.pagina-laje {
+  background-image: url("https://otech.eng.br/wp-content/uploads/2024/03/nossos-servicos-de-engenharia-1024x576.jpg");
+}
+
+body.pagina-pintura {
+  background-image: url("https://www.casadastintas-al.com/app/uploads/2025/03/tintaacrilicadicas.jpg");
+}
+
+body.pagina-pintura::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+
+body.reboco-page {
+  background-image: url("https://fae.edu/galeria/getImage/362/21336786639567783.jpg");
+}
+
+/* Estilos para o formulário da página de reboco */
+.reboco-page .form-section {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.reboco-page h1 {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.reboco-page label {
+  font-weight: 600;
+  color: #f0f0f0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.reboco-page input[type="number"],
+.reboco-page select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  margin-top: 5px;
+  transition: background 0.3s, border 0.3s;
+}
+
+.reboco-page input[type="number"]:focus,
+.reboco-page select:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+/* Estilos para a página de Custos */
+.custos-page .button-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.custos-page .tool-button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  color: #f0f0f0;
+  font-weight: 600;
+}
+
+.custos-page .tool-button img {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  filter: invert(1);
+}
+
+.custos-page .tool-button:hover {
+  background: rgba(255, 102, 0, 0.8);
+  transform: translateY(-3px);
+}
+
+.custos-page .tool-button.active {
+  background: #ff6600;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.custos-page .calc-section {
+  display: none;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  margin-top: 20px;
+  text-align: left;
+  color: #f0f0f0;
+}
+
+.custos-page .calc-section.active {
+  display: block;
+}
+
+.custos-page .calc-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.custos-page .calc-section input,
+.custos-page .calc-section textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.custos-page .calc-section button {
+  background: #ff6600;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.custos-page .calc-section button:hover {
+  background: #e65c00;
+}
+
+.custos-page .resultado {
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #ffc107;
+}
+
+/* Estilos para a página de Relatórios */
+.relatorios-page .secao-relatorio textarea {
+  width: 100%;
+  height: 120px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: "Courier New", monospace;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.relatorios-page .btn-area button,
+.relatorios-page .btn-area a {
+  padding: 10px 20px;
+  background: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.relatorios-page .btn-area button:hover,
+.relatorios-page .btn-area a:hover {
+  background: #e65c00;
+  transform: translateY(-2px);
+}
+
+@media print {
+  .relatorios-page body {
+    background: none;
+    padding: 20px;
+    color: #000;
+  }
+  .relatorios-page .topo-fixo,
+  .relatorios-page .btn-area {
+    display: none;
+  }
+  .relatorios-page .container,
+  .relatorios-page .secao-relatorio {
+    background: none;
+    box-shadow: none;
+    border: 1px solid #ccc;
+    color: #000;
+    padding: 15px;
+  }
+  .relatorios-page h1,
+  .relatorios-page h2,
+  .relatorios-page h3 {
+    color: #000000;
+    text-shadow: none;
+  }
+  .relatorios-page textarea {
+    border: none;
+    resize: none;
+    background: #f9f9f9;
+    color: #000000;
+  }
+}
+
+/* Estilos para a página de Pintura */
+.pintura-page .calc-section {
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.pintura-page .resultado {
+  margin-top: 25px;
+  padding: 0; /* Estilos de container movidos para .calc-section */
+  background: none;
+  text-align: left;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+.pintura-page .resultado h2 {
+  font-size: 1.8rem;
+  color: #ffc107;
+  margin-bottom: 15px;
+  text-align: center;
+}
+.pintura-page .resultado p {
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   6. DARK MODE & RESPONSIVO
+   ========================================================================== */
+
+body.dark-mode .topo-fixo {
+  background-color: #2c2c3c;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .topo-fixo .logo,
+body.dark-mode .topo-fixo .menu a,
+body.dark-mode #toggleThemeBtn {
+  color: #5dade2;
+}
+
+body.dark-mode .topo-fixo .menu a:hover {
+  color: #85c1e9;
+}
+
+@media (max-width: 768px) {
+  .topo-fixo {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 10px 20px;
+  }
+
+  .topo-fixo .menu {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+}
+
+/* Estilos para a página de Laje */
+.pagina-laje .container {
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+.pagina-laje .form-section {
+  text-align: center;
+}

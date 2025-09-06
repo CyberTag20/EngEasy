@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Central de Relatórios</title>
+    <link
+      rel="stylesheet"
+      href="../css/style.css"
+    />
+    <style>
+      /* Reset básico e fontes */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      /* Fundo e layout do corpo da página */
+      body {
+        min-height: 100vh;
+        background: url("https://cherpinskiengenharia.com.br/wp-content/uploads/2024/03/Tipos-de-servico-na-Engenharia-1.jpg")
+          no-repeat center center fixed;
+        background-size: cover;
+        padding: 100px 20px 20px; /* Espaço para o topo fixo */
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Sobreposição escura para melhorar a legibilidade do texto */
+        position: relative;
+        z-index: 1; /* Garante que o conteúdo esteja acima da sobreposição */
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.7
+        ); /* Camada escura semitransparente */
+        z-index: -1; /* Fica abaixo do conteúdo, mas acima da imagem de fundo */
+      }
+
+      /* Container principal com efeito de vidro */
+      .container {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        max-width: 950px;
+        width: 100%;
+        padding: 50px 35px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2; /* Garante que o container fique acima da sobreposição */
+      }
+
+      /* Títulos e parágrafos */
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      .container p {
+        color: #e0e0e0;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      .report-section-content {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 10px;
+        text-align: left;
+      }
+      .report-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .report-item strong {
+        color: #ffc107;
+      }
+      .total-cost-section {
+        background: #ffc107;
+        color: #1e1e1e;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        text-align: center;
+      }
+      .total-cost-section h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .total-cost-section p {
+        margin: 5px 0 0;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+    </style>
+    <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+    <!-- Biblioteca para gerar DOCX -->
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img
+          src="/site/imgs/logo.png"
+          alt="EngEasy"
+          style="height: 35px; vertical-align: middle; border-radius: 5px"
+        />
+      </a>
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">Cálculos</button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+        <a href="materiais.html">Materiais</a>
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h1>Relatório Geral da Obra</h1>
+      <p>
+        <strong>Data:</strong> <span id="dataAtual"></span>
+      </p>
+
+      <div id="relatorio-conteudo"></div>
+
+      <div class="secao-relatorio">
+        <h3>
+          Observações Gerais
+        </h3>
+        <textarea
+          id="obsTexto"
+          placeholder="Adicione aqui observações, recomendações técnicas ou comentários..."
+        ></textarea>
+      </div>
+
+      <div class="secao-relatorio">
+        <h3>
+          Assinatura Técnica
+        </h3>
+        <textarea
+          id="assinaturaTexto"
+          placeholder="Nome do responsável técnico, CREA, cargo, data..."
+        ></textarea>
+      </div>
+
+      <div class="btn-area">
+        <a href="home.html" class="modern-button secondary-button">Voltar</a>
+        <button onclick="exportarTXT()" class="modern-button">📄 Exportar TXT</button>
+        <button onclick="exportarDOCX()" class="modern-button">📝 Exportar DOCX</button>
+        <button onclick="window.print()" class="modern-button">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <script>
+      // --- HELPERS ---
+      function downloadBlob(blob, filename) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      }
+
+      function formatCurrency(value) {
+        if (typeof value !== 'number') {
+          value = parseFloat(String(value).replace(',', '.'));
+          if (isNaN(value)) {
+            return "0,00";
+          }
+        }
+        return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      // --- GERAÇÃO DO RELATÓRIO ---
+      function buildReportSectionContent(reportType, data) {
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'report-section-content';
+
+        const items = [];
+        switch (reportType.chave) {
+          case "relatorioLaje":
+            items.push({ label: "Volume de concreto", value: `${data.volume || "N/A"} m³` });
+            items.push({ label: "Cimento", value: `${data.cimento || "N/A"} kg (${data.sacos || "N/A"} sacos)` });
+            items.push({ label: "Areia", value: `${data.areia || "N/A"} m³` });
+            items.push({ label: "Brita", value: `${data.brita || "N/A"} m³` });
+            items.push({ label: "Água", value: `${data.agua || "N/A"} litros` });
+            break;
+          case "relatorioReboco":
+            items.push({ label: "Área de reboco", value: `${data.areaLiquida || "N/A"} m²` });
+            items.push({ label: "Argamassa", value: `${data.volumeArgamassa || "N/A"} m³` });
+            items.push({ label: "Cimento", value: `${data.cimento || "N/A"} kg (${data.sacos || "N/A"} sacos)` });
+            items.push({ label: "Areia", value: `${data.areia || "N/A"} m³` });
+            if (data.cal) {
+              items.push({ label: "Cal", value: `${data.cal || "N/A"} m³` });
+            }
+            break;
+          case "relatorioPintura":
+            items.push({ label: "Área a pintar", value: `${data.areaFinal || "N/A"} m²` });
+            items.push({ label: "Número de demãos", value: data.demãos || "N/A" });
+            items.push({ label: "Quantidade de tinta", value: `${data.tintaLitros || "N/A"} litros` });
+            items.push({ label: "Latas de tinta (18L)", value: data.latas || "N/A" });
+            break;
+        }
+        items.push({ label: "💰 Custo estimado", value: `R$ ${formatCurrency(data.custo || 0)}` });
+
+        items.forEach(item => {
+            const p = document.createElement('p');
+            p.className = 'report-item';
+            p.innerHTML = `<strong>${item.label}:</strong> <span>${item.value}</span>`;
+            contentDiv.appendChild(p);
+        });
+
+        return contentDiv;
+      }
+
+      function generateReport() {
+        document.getElementById("dataAtual").textContent =
+          new Date().toLocaleDateString("pt-BR");
+
+        const reportTypes = [
+          { chave: "relatorioLaje", titulo: "Cálculo de Laje" },
+          { chave: "relatorioReboco", titulo: "Cálculo de Reboco" },
+          { chave: "relatorioPintura", titulo: "Cálculo de Pintura" },
+        ];
+
+        const container = document.getElementById("relatorio-conteudo");
+        container.innerHTML = ""; // Limpa conteúdo anterior para evitar duplicatas
+        let totalCost = 0;
+
+        reportTypes.forEach((rel) => {
+          const dataJSON = localStorage.getItem(rel.chave);
+          if (dataJSON) {
+            try {
+              const dataObj = JSON.parse(dataJSON);
+              const content = buildReportSectionContent(rel, dataObj);
+
+              if (dataObj.custo) {
+                totalCost += parseFloat(
+                  String(dataObj.custo).replace(",", ".")
+                );
+              }
+
+              const section = document.createElement("div");
+              section.classList.add("secao-relatorio");
+              section.innerHTML = `<h3>${ 
+                rel.titulo
+              } (${ 
+                dataObj.data || "Sem data"
+              })</h3>`;
+              section.appendChild(content);
+              container.appendChild(section);
+            } catch (e) {
+              console.error(`Erro ao processar dados para ${rel.chave}:`, e);
+            }
+          }
+        });
+
+        const totalSection = document.createElement("div");
+        totalSection.className = 'total-cost-section';
+        totalSection.innerHTML = `<h2>💰 CUSTO TOTAL DA OBRA</h2><p>R$ ${totalCost
+          .toFixed(2)
+          .replace(".", ",")}</p>`;
+        container.appendChild(totalSection);
+      }
+
+      // --- PERSISTÊNCIA DE DADOS PARA TEXTAREAS ---
+      function setupPersistentTextareas() {
+        const obsTextarea = document.getElementById("obsTexto");
+        const assinaturaTextarea = document.getElementById("assinaturaTexto");
+
+        obsTextarea.value = localStorage.getItem("observacoesGerais") || "";
+        assinaturaTextarea.value =
+          localStorage.getItem("assinaturaTecnica") || "";
+
+        obsTextarea.addEventListener("input", () => {
+          localStorage.setItem("observacoesGerais", obsTextarea.value);
+        });
+        assinaturaTextarea.addEventListener("input", () => {
+          localStorage.setItem("assinaturaTecnica", assinaturaTextarea.value);
+        });
+      }
+
+      // --- FUNÇÕES DE EXPORTAÇÃO ---
+      function getReportContentAsString() {
+        let content = `RELATÓRIO GERAL DA OBRA - ${new Date().toLocaleDateString(
+          "pt-BR"
+        )}
+
+`;
+        document
+          .querySelectorAll(
+            "#relatorio-conteudo .secao-relatorio"
+          )
+          .forEach((secao) => {
+            const titleElement = secao.querySelector("h3");
+            if (titleElement) {
+              const title = titleElement.textContent;
+              content += `--- ${title.toUpperCase()} ---
+`;
+              secao.querySelectorAll('.report-item').forEach(item => {
+                  content += `${item.textContent}\n`;
+              });
+              content += `\n`;
+            }
+          });
+
+        const totalCostEl = document.querySelector('.total-cost-section');
+        if(totalCostEl) {
+            content += `--- CUSTO TOTAL DA OBRA ---
+`;
+            content += `${totalCostEl.querySelector('p').textContent}\n\n`;
+        }
+
+        document.querySelectorAll(".container > .secao-relatorio").forEach(secao => {
+            const titleElement = secao.querySelector("h3");
+            if (titleElement) {
+              const title = titleElement.textContent;
+              const text = secao.querySelector("textarea").value;
+              content += `--- ${title.toUpperCase()} ---
+`;
+              content += `${text}\n\n`;
+            }
+        });
+
+        return content;
+      }
+
+      function exportarTXT() {
+        const content = getReportContentAsString();
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        downloadBlob(blob, "relatorio_obra.txt");
+      }
+
+      async function exportarDOCX() {
+        const { Document, Packer, Paragraph, HeadingLevel } = window.docx;
+
+        const docChildren = [
+          new Paragraph({
+            text: "Relatório Geral da Obra",
+            heading: HeadingLevel.TITLE,
+          }),
+          new Paragraph({
+            text: `Data: ${new Date().toLocaleDateString("pt-BR")}`,
+          }),
+          new Paragraph(""),
+        ];
+
+        document.querySelectorAll("#relatorio-conteudo .secao-relatorio").forEach((secao) => {
+          const title = secao.querySelector("h3").textContent;
+
+          docChildren.push(
+            new Paragraph({
+              text: title,
+              heading: HeadingLevel.HEADING_1,
+            })
+          );
+          secao.querySelectorAll('.report-item').forEach(item => {
+            docChildren.push(new Paragraph(item.textContent));
+          });
+          docChildren.push(new Paragraph(""));
+        });
+
+        const totalCostEl = document.querySelector('.total-cost-section');
+        if(totalCostEl) {
+            docChildren.push(new Paragraph({ text: 'CUSTO TOTAL DA OBRA', heading: HeadingLevel.HEADING_1 }));
+            docChildren.push(new Paragraph(totalCostEl.querySelector('p').textContent));
+            docChildren.push(new Paragraph(""));
+        }
+
+        document.querySelectorAll(".container > .secao-relatorio").forEach(secao => {
+            const title = secao.querySelector("h3").textContent;
+            const text = secao.querySelector("textarea").value;
+            docChildren.push(new Paragraph({ text: title, heading: HeadingLevel.HEADING_2 }));
+            text.split('\n').forEach(line => {
+                if(line.trim() !== '') docChildren.push(new Paragraph(line));
+            });
+            docChildren.push(new Paragraph(""));
+        });
+
+        const doc = new Document({ sections: [{ children: docChildren }] });
+
+        const blob = await Packer.toBlob(doc);
+        downloadBlob(blob, "relatorio_obra.docx");
+      }
+
+      // --- INICIALIZAÇÃO ---
+      document.addEventListener("DOMContentLoaded", () => {
+        generateReport();
+        setupPersistentTextareas();
+      });
+
+      // --- SCRIPTS DE UI (TEMA E DROPDOWN) ---
+      const toggleBtn = document.getElementById("toggleThemeBtn");
+      if (toggleBtn) {
+        const isDark = localStorage.getItem("tema") === "escuro";
+        if (isDark) {
+          document.body.classList.add("dark-mode");
+          toggleBtn.textContent = "☀️";
+        }
+        toggleBtn.addEventListener("click", () => {
+          document.body.classList.toggle("dark-mode");
+          const darkModeAtivo = document.body.classList.contains("dark-mode");
+          toggleBtn.textContent = darkModeAtivo ? "☀️" : "🌙";
+          localStorage.setItem("tema", darkModeAtivo ? "escuro" : "claro");
+        });
+      }
+
+      function fecharDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((drop) => {
+          drop.classList.remove("active");
+        });
+      }
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dropdown = btn.parentElement;
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns();
+          if (!isOpen) dropdown.classList.add("active");
+        });
+      });
+      window.addEventListener("click", fecharDropdowns);
+    </script>
+  </body>
+</html>

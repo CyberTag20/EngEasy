@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cálculo de Cerâmica</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="topo-fixo">
+      <a href="home.html" class="logo">
+        <img src="../imgs/logo.png" alt="EngEasy" style="height: 35px; vertical-align: middle; border-radius: 5px;">
+      </a>
+
+      <nav class="menu">
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Cálculos
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="reboco.html">Reboco</a>
+            <a href="pintura.html">Pintura</a>
+            <a href="laje.html">Laje</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle">
+            Materiais
+            <svg class="seta" width="12" height="12" viewBox="0 0 24 24">
+              <path
+                d="M7 10l5 5 5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+          <div class="submenu">
+            <a href="materiais.html#cimento">Cimentos</a>
+            <a href="materiais.html#telhas">Telhas</a>
+            <a href="materiais.html#argamassas">Argamassas</a>
+            <a href="materiais.html#revestimentos">Revestimentos</a>
+          </div>
+        </div>
+
+        <a href="orcamento.html">Orçamentos</a>
+        <a href="relatorios.html">Relatórios</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <main>
+        <section class="form-section">
+          <h1>Levantamento de Quantidade - Cerâmica</h1>
+          <h2>Informações</h2>
+          <form id="ceramica-form">
+            <label for="comprimento">Comprimento do piso (m):</label>
+            <input type="number" step="0.01" id="comprimento" required />
+
+            <label for="largura">Largura do piso (m):</label>
+            <input type="number" step="0.01" id="largura" required />
+
+            <label for="ceramica-comprimento"
+              >Comprimento da cerâmica (cm):</label
+            >
+            <input type="number" step="1" id="ceramica-comprimento" required />
+
+            <label for="ceramica-largura">Largura da cerâmica (cm):</label>
+            <input type="number" step="1" id="ceramica-largura" required />
+
+            <label for="rejunte">Largura do rejunte (mm):</label>
+            <input type="number" step="0.1" id="rejunte" value="2" required />
+
+            <button type="submit">Calcular</button>
+          </form>
+        </section>
+
+        <section class="resultado" id="resultado"></section>
+      </main>
+    </div>
+
+    <script>
+      document
+        .getElementById("ceramica-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const comprimento = parseFloat(
+            document.getElementById("comprimento").value
+          );
+          const largura = parseFloat(document.getElementById("largura").value);
+          const compCeramica =
+            parseFloat(document.getElementById("ceramica-comprimento").value) /
+            100; // cm to m
+          const largCeramica =
+            parseFloat(document.getElementById("ceramica-largura").value) / 100;
+          const rejunte =
+            parseFloat(document.getElementById("rejunte").value) / 1000; // mm to m
+
+          const areaPiso = comprimento * largura;
+
+          // Considera rejunte nas peças
+          const areaPeca = (compCeramica + rejunte) * (largCeramica + rejunte);
+          const qtdPecas = Math.ceil(areaPiso / areaPeca);
+
+          const coefRejunte = 1.58; // padrão para epóxi (ajustável no futuro)
+
+          const rejunteTotal = (areaPiso * coefRejunte).toFixed(2); // kg
+          const argamassa = (areaPiso * 0.375).toFixed(2); // ~0.375 saco de 20kg por m²
+          const ceramicaComRodape = (areaPiso * 1.15).toFixed(2); // 15% a mais
+
+          const resultadoHTML = `
+        <h2>Resultado</h2>
+        <p><strong>Área do piso:</strong> ${areaPiso.toFixed(2)} m²</p>
+        <p><strong>Qtd de peças necessárias:</strong> ${qtdPecas} unidades</p>
+        <ul>
+          <li><strong>Argamassa (saco 20kg):</strong> ${argamassa}</li>
+          <li><strong>Rejunte (kg):</strong> ${rejunteTotal}</li>
+          <li><strong>Cerâmica com rodapé (15% extra):</strong> ${ceramicaComRodape} m²</li>
+        </ul>
+        <button type="button" onclick="importarResultadoCeramica()">Importar Resultado para Relatórios</button>
+      `;
+          document.getElementById("resultado").innerHTML = resultadoHTML;
+
+          const custoCeramica = areaPiso * 45; // R$ 45,00 por m² (estimativa)
+
+          const dadosRelatorio = {
+            tipo: "Cálculo de Cerâmica",
+            areaPiso: areaPiso.toFixed(2),
+            qtdPecas: qtdPecas,
+            argamassa: argamassa,
+            rejunte: rejunteTotal,
+            ceramicaComRodape: ceramicaComRodape,
+            custo: custoCeramica.toFixed(2).replace(".", ","),
+            data: new Date().toLocaleDateString("pt-BR"),
+          };
+
+          localStorage.setItem("relatorioCeramica", JSON.stringify(dadosRelatorio));
+        });
+    </script>
+
+    <script>
+      // Fecha todos os dropdowns
+      function fecharDropdowns() {
+        document.querySelectorAll(".dropdown").forEach((drop) => {
+          drop.classList.remove("active");
+        });
+      }
+
+      // Toggle dropdown ao clicar
+      document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // evita que o clique propague
+          const dropdown = btn.parentElement;
+
+          const isOpen = dropdown.classList.contains("active");
+          fecharDropdowns(); // fecha todos
+
+          if (!isOpen) {
+            dropdown.classList.add("active"); // abre só o atual
+          }
+        });
+      });
+
+      // Fecha se clicar fora
+      window.addEventListener("click", () => {
+        fecharDropdowns();
+      });
+    </script>
+    <script>
+      function importarResultadoCeramica() {
+        alert('Resultado importado com sucesso para a página de Relatórios!');
+        window.location.href = 'relatorios.html';
+      }
+    </script>
+  </body>
+</html>
